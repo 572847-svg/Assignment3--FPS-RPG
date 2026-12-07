@@ -23,6 +23,36 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        
+        CheckGround();
+    }
+
+    private void FixedUpdate()
+    {
+        movePlayer();
+    }
+
+    void OnJump()
+    {
+        if (isGrounded)
+        {
+            rb.AddForce(new Vector3(0, JumpForce, 0), ForceMode.Impulse);
+        }
+    }
+
+    void CheckGround()
+    {
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+    }
+
+    public void OnMovement(InputValue value)
+    {
+        moveInput = value.Get<Vector2>();
+    }
+
+    void movePlayer()
+    {
+        Vector3 direction = transform.right * moveInput.x + transform.forward * moveInput.y;
+        direction.Normalize();
+        rb.linearVelocity = new Vector3(direction.x * MoveSpeed, rb.linearVelocity.y, direction.z * MoveSpeed);
     }
 }
